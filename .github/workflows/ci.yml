@@ -10,3 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: test -f .gitignore && test -f site/index.html
+      - name: Navbar and footer must be implemented
+        run: |
+          ! grep -q "Navbar placeholder" site/index.html
+          ! grep -q "Footer placeholder" site/index.html
